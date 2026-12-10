@@ -1,0 +1,45 @@
+name: Ecosystem Health Monitor
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Every Monday 09:00 ICT (02:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live web app & AI agent endpoints
+        run: |
+          set -euo pipefail
+          for url in \
+            "https://vanmenh-tuvi.vercel.app" \
+            "https://vanmenh-tuvi.vercel.app/agents" \
+            "https://vanmenh-tuvi.vercel.app/skill.md" \
+            "https://vanmenh-tuvi.vercel.app/llms.txt"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "$url")
+            echo "$url -> HTTP $code"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
+              echo "::error::Endpoint $url returned HTTP $code"
+              exit 1
+            fi
+          done
+
+      - name: Check npm sovana-mcp latest version
+        run: |
+          ver=$(npm view sovana-mcp version)
+          echo "npm sovana-mcp latest: $ver"
+          echo "NPM_VERSION=$ver" >> "$GITHUB_ENV"
+
+      - name: Write ecosystem summary
+        run: |
+          {
+            echo "## Sovana Lab Ecosystem Health"
+            echo ""
+            echo "- **Live App:** https://vanmenh-tuvi.vercel.app (OK)"
+            echo "- **Agent Endpoints:** \`/agents\`, \`/skill.md\`, \`/llms.txt\` (OK)"
+            echo "- **npm \`sovana-mcp\`:** \`$NPM_VERSION\`"
+          } >> "$GITHUB_STEP_SUMMARY"
