@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new feature, school rule, MCP tool, or enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Describe the capability you would like to add and why it is useful.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Classical / Technical Basis (if applicable)
+      description: For astrology/calendar rules, please cite public-domain or classical references (no NC-SA sources).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have checked existing issues and Discussions to avoid duplicates.
+          required: true

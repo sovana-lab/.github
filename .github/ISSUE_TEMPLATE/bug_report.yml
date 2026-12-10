@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a calculation mismatch, timezone/GIS edge case, MCP error, or UI bug
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! For chart/calendar bugs, please include birth date/time/location (or anonymized test coordinates) so we can reproduce deterministically.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Core Engine (TS / Python / Rust)
+        - MCP Server (sovana-mcp / Remote /api/mcp)
+        - VẬN MỆNH Web App / PWA
+        - Vietnam GIS / Historical Timezone
+        - Agent Plugin / Skills
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Input / command / URL...
+        2. Expected output...
+        3. Actual output...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / Environment
+      placeholder: "e.g., sovana-mcp@0.7.0, Node 22, Chrome/Android"

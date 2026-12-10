@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" width="680" height="160" role="img" aria-label="Vận Mệnh — Powered by Sovana Engine">
+  <defs>
+    <radialGradient id="parchmentLogoBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="100%" stop-color="#F2EFE7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background Pill -->
+  <rect width="680" height="160" rx="24" fill="url(#parchmentLogoBg)" stroke="#DDD6C7" stroke-width="2"/>
+
+  <!-- Embedded Topographic Mark scaled at (22, 20) 120x120 -->
+  <g transform="translate(22, 20) scale(0.234375)">
+    <rect width="512" height="512" rx="96" fill="#F7F5F0" stroke="#DDD6C7" stroke-width="6"/>
+    <g fill="none" stroke="#14181F" stroke-linecap="round">
+      <ellipse cx="256" cy="256" rx="196" ry="184" transform="rotate(-12 256 256)" stroke-width="4" stroke-opacity="0.28"/>
+      <ellipse cx="254" cy="257" rx="166" ry="156" transform="rotate(4 254 257)" stroke-width="4.5" stroke-opacity="0.42"/>
+      <ellipse cx="255" cy="258" rx="134" ry="126" transform="rotate(9 255 258)" stroke-width="5" stroke-opacity="0.58"/>
+      <ellipse cx="253" cy="256" rx="103" ry="96"  transform="rotate(14 253 256)" stroke-width="6" stroke-opacity="0.74"/>
+      <ellipse cx="255" cy="254" rx="71"  ry="67"  transform="rotate(6 255 254)" stroke-width="6" stroke-opacity="0.86"/>
+      <ellipse cx="255" cy="257" rx="40"  ry="38"  transform="rotate(8 255 257)" stroke-width="6.5" stroke-opacity="0.94"/>
+      <ellipse cx="256" cy="256" rx="22"  ry="21"  stroke-width="7" stroke-opacity="1"/>
+    </g>
+    <circle cx="332" cy="182" r="24" fill="#D9381E" fill-opacity="0.2"/>
+    <circle cx="332" cy="182" r="14" fill="#D9381E"/>
+    <circle cx="332" cy="182" r="6" fill="#D4AF37"/>
+    <circle cx="256" cy="256" r="6" fill="#14181F"/>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="172" y="84" fill="#14181F" font-family="'Be Vietnam Pro', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="4">VẬN MỆNH</text>
+
+  <!-- Subtitle + Intel-Inside Engine Badge -->
+  <text x="174" y="114" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="12.5" font-weight="500" letter-spacing="1.6">ĐƯỜNG VÂN THỜI GIAN &amp; TỌA ĐỘ  ·  </text>
+  <rect x="466" y="99" width="184" height="22" rx="6" fill="#0B0F17"/>
+  <text x="558" y="114" text-anchor="middle" fill="#10B981" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="10.5" font-weight="600" letter-spacing="1">POWERED BY SOVANA</text>
+</svg>
